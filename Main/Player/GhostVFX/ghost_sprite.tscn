@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxwdu0wb610th"]
+
+[ext_resource type="Script" uid="uid://dxdmoowbd0f2r" path="res://Main/Player/GhostVFX/ghost_sprite.gd" id="1_w7tan"]
+[ext_resource type="Texture2D" uid="uid://cvdifort4udku" path="res://Assets/Player/player_sheet.png" id="1_wfm7h"]
+
+[node name="ghostSprite" type="Sprite2D"]
+visible = false
+self_modulate = Color(1, 1, 1, 0.588235)
+z_index = -1
+texture = ExtResource("1_wfm7h")
+hframes = 6
+vframes = 18
+script = ExtResource("1_w7tan")

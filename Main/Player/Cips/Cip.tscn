@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://b7noiodu7qta6"]
+
+[ext_resource type="Texture2D" uid="uid://tu81hsofyemn" path="res://Assets/Cips/cip_sheet.png" id="1_qy5l7"]
+[ext_resource type="Script" uid="uid://cygm4ly1titxy" path="res://Main/Player/Cips/cip.gd" id="2_cijga"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cijga"]
+atlas = ExtResource("1_qy5l7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3cau"]
+atlas = ExtResource("1_qy5l7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6j4w0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cijga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3cau")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Cip" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_6j4w0")
+autoplay = "default"
+frame_progress = 0.562783
+script = ExtResource("2_cijga")

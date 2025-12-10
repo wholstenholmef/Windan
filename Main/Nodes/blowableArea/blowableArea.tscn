@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd11lusvxi0a7"]
+
+[ext_resource type="Script" uid="uid://cukmb38ksllnj" path="res://Main/Nodes/blowableArea/blowable_area.gd" id="1_fwt4m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpt6s"]
+size = Vector2(96, 96)
+
+[node name="BlowableArea" type="Area2D"]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_fwt4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jpt6s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

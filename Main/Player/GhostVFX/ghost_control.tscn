@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://blp36d0512mu5"]
+
+[ext_resource type="Script" uid="uid://dqebe352qqvq8" path="res://Main/Player/GhostVFX/ghost_control.gd" id="1_o535o"]
+[ext_resource type="PackedScene" uid="uid://cxwdu0wb610th" path="res://Main/Player/GhostVFX/ghost_sprite.tscn" id="2_uwqws"]
+
+[node name="ghostControl" type="Node2D"]
+script = ExtResource("1_o535o")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.15
+
+[node name="ghostsNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = -1
+
+[node name="ghostSprite" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite2" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite3" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite4" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite5" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite6" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[node name="ghostSprite7" parent="ghostsNode" instance=ExtResource("2_uwqws")]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

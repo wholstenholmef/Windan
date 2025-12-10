@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx4k20nqke7xs"]
+
+[ext_resource type="Script" uid="uid://c6588q8rd0k0w" path="res://Main/Pipes/pipe_area_manager.gd" id="1_2eqmt"]
+
+[node name="PipeAreaManager" type="Area2D"]
+audio_bus_override = true
+audio_bus_name = &"SFXReverb"
+script = ExtResource("1_2eqmt")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+
+[node name="pipeNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3pye4y4ir8o0"]
+
+[ext_resource type="PackedScene" uid="uid://c03pxtv2pfov1" path="res://Main/WorldElements/platform/platform.tscn" id="1_q211v"]
+[ext_resource type="Texture2D" uid="uid://4373xotam5tt" path="res://Assets/DesertRuins/stone_platform.png" id="2_tk7nk"]
+
+[node name="stonePlatform" instance=ExtResource("1_q211v")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_tk7nk")

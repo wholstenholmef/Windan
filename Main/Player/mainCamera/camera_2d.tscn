@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8mwqyujvue6j"]
+
+[ext_resource type="Script" uid="uid://uct68f1dbth0" path="res://Main/Player/mainCamera/camera_2d.gd" id="1_lyip8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyip8"]
+size = Vector2(16, 16)
+
+[node name="mainCamera" type="Camera2D"]
+limit_left = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+script = ExtResource("1_lyip8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_lyip8")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

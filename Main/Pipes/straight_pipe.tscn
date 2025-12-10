@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6p4c6sq5coi"]
+
+[ext_resource type="PackedScene" uid="uid://pxy670peaufb" path="res://Main/Pipes/pipeBase.tscn" id="1_xwvq4"]
+[ext_resource type="Texture2D" uid="uid://d37xwn7hrqwhg" path="res://Assets/Pipes/tube_straight.png" id="2_mhf8t"]
+
+[node name="PipeBase" instance=ExtResource("1_xwvq4")]
+
+[node name="backSprite" parent="." index="0"]
+texture = ExtResource("2_mhf8t")
+hframes = 2
+frame = 1
+
+[node name="frontSprite" parent="." index="1"]
+texture = ExtResource("2_mhf8t")
+hframes = 2
+
+[node name="CollisionPolygon2D" parent="." index="2"]
+polygon = PackedVector2Array(-428, -175, -416, -123, -300, -143, 29, -130, 465, -116, 430, -165, 264, -152, -179, -176)
+
+[node name="CollisionPolygon2D2" parent="." index="3"]
+polygon = PackedVector2Array(-437, 156, 421, 181, 447, 140, 8, 142, -407, 107)
+
+[node name="VisibleOnScreenEnabler2D" parent="." index="4"]
+scale = Vector2(49.2, 19.7)

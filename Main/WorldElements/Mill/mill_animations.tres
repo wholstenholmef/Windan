@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://t1v4rvwbqrl0"]
+
+[ext_resource type="Texture2D" uid="uid://dxsn1su1rke3l" path="res://Assets/worldElements/Mill/mill_sheet.png" id="1_cmtsd"]
+[ext_resource type="Texture2D" uid="uid://drcx0x2vkvtsa" path="res://Assets/worldElements/Mill/big_mill.png" id="1_e68al"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wru6h"]
+atlas = ExtResource("1_e68al")
+region = Rect2(0, 0, 642, 692)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmtsd"]
+atlas = ExtResource("1_cmtsd")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e68al"]
+atlas = ExtResource("1_cmtsd")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d38jn"]
+atlas = ExtResource("1_cmtsd")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apkqr"]
+atlas = ExtResource("1_cmtsd")
+region = Rect2(128, 128, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wru6h")
+}],
+"loop": true,
+"name": &"big_mill",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmtsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e68al")
+}],
+"loop": true,
+"name": &"mill",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d38jn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apkqr")
+}],
+"loop": true,
+"name": &"stick_default",
+"speed": 5.0
+}]

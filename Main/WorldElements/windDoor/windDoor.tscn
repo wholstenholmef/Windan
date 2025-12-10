@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca40d5xyyvrxx"]
+
+[ext_resource type="Script" uid="uid://dijxxfswu6r3j" path="res://Main/WorldElements/windDoor/wind_door.gd" id="1_i14v3"]
+[ext_resource type="Texture2D" uid="uid://cvot1j3lw64q3" path="res://Assets/worldElements/Doors/door_sheet.png" id="2_yoah8"]
+[ext_resource type="PackedScene" uid="uid://2s0ro8cxo7e3" path="res://Main/Nodes/deathArea/deathArea.tscn" id="3_yoah8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i14v3"]
+size = Vector2(217, 428)
+
+[node name="WindDoor" type="Node2D"]
+script = ExtResource("1_i14v3")
+
+[node name="closeDoorDelay" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="frameBack" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-34, -41)
+texture = ExtResource("2_yoah8")
+hframes = 3
+
+[node name="doorMask" type="Polygon2D" parent="."]
+clip_children = 1
+position = Vector2(9, -1)
+antialiased = true
+polygon = PackedVector2Array(-60, 158, -62, 8, -59, -56, -50, -117, -36, -169, -20, -188, -11, -189, 7, -187, 24, -163, 35, -115, 39, -59, 42, 10, 38, 176, 17, 186)
+
+[node name="frameDoor" type="Sprite2D" parent="doorMask"]
+unique_name_in_owner = true
+clip_children = 2
+position = Vector2(-10, 0)
+texture = ExtResource("2_yoah8")
+hframes = 3
+frame = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="doorMask/frameDoor"]
+z_index = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="doorMask/frameDoor/StaticBody2D"]
+position = Vector2(23.5, -27)
+shape = SubResource("RectangleShape2D_i14v3")
+
+[node name="deathArea" parent="doorMask/frameDoor" instance=ExtResource("3_yoah8")]
+unique_name_in_owner = true
+position = Vector2(0, 165)
+
+[node name="frameFront" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(50, -26)
+texture = ExtResource("2_yoah8")
+hframes = 3
+frame = 1
+
+[connection signal="timeout" from="closeDoorDelay" to="." method="_on_close_door_delay_timeout"]
+
+[editable path="doorMask/frameDoor/deathArea"]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://pxy670peaufb"]
+
+[ext_resource type="Script" uid="uid://bp5ly1xv7p536" path="res://Main/Pipes/pipe_base.gd" id="1_q67qf"]
+
+[node name="PipeBase" type="StaticBody2D"]
+script = ExtResource("1_q67qf")
+
+[node name="backSprite" type="Sprite2D" parent="."]
+z_index = -3
+
+[node name="frontSprite" type="Sprite2D" parent="."]
+z_index = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="."]
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]

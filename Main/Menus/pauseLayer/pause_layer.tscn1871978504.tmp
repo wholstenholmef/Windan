@@ -1,0 +1,731 @@
+[gd_scene load_steps=29 format=3 uid="uid://nqqmjhud80i3"]
+
+[ext_resource type="Script" uid="uid://de0vnmrv63jxq" path="res://Main/Menus/pauseLayer/pause_layer.gd" id="1_b65vw"]
+[ext_resource type="Shader" uid="uid://cv1t8f56asyoh" path="res://Shaders/diamond_transition.gdshader" id="1_ggi36"]
+[ext_resource type="Texture2D" uid="uid://chlnqtnvbppae" path="res://Assets/note/music_sprite.png" id="2_b65vw"]
+[ext_resource type="Texture2D" uid="uid://k6v8k3h5ibj7" path="res://Assets/Player/menu_animations.png" id="3_resae"]
+[ext_resource type="Texture2D" uid="uid://bncy5qkd1svwt" path="res://Assets/cips.png" id="4_8bmqh"]
+[ext_resource type="Texture2D" uid="uid://c4qp4e4c6kh8k" path="res://Assets/HUD/cip_arrow/cip_arrow.sheet.png" id="6_resae"]
+
+[sub_resource type="Animation" id="Animation_xa56p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(512, -3.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(512, -3.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(512, -3.5)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer/Label:uppercase")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer/Label:uppercase")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MarginContainer3/Control/closeLabel:uppercase")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("%closeLabel:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-337, -77)]
+}
+
+[sub_resource type="Animation" id="Animation_ggi36"]
+resource_name = "close_menu"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [0.5, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 128)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, -3.5), Vector2(512, -3.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, -3.5), Vector2(512, -3.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, -3.5), Vector2(512, -3.5)]
+}
+
+[sub_resource type="Animation" id="Animation_hc41k"]
+resource_name = "loop_menu"
+length = 2.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.5),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [0.5, 0.47, 0.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer/Label:uppercase")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer/Label:uppercase")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer/Label:uppercase")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer3/Control/closeLabel:uppercase")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_e8plc"]
+resource_name = "open_menu"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 0.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.533333),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 128), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer2/delionControl/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.0666667, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(512, -3.5), Vector2(0, -3.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(512, -3.5), Vector2(0, -3.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(512, -3.5), Vector2(0, -3.5)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("%closeLabel:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.4, 0.7),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(-337, 64), Vector2(-337, -77)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cunny"]
+_data = {
+&"RESET": SubResource("Animation_xa56p"),
+&"close_menu": SubResource("Animation_ggi36"),
+&"loop_menu": SubResource("Animation_hc41k"),
+&"open_menu": SubResource("Animation_e8plc")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bmqh"]
+atlas = ExtResource("6_resae")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pc54"]
+atlas = ExtResource("6_resae")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wydo2"]
+atlas = ExtResource("6_resae")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxdkj"]
+atlas = ExtResource("6_resae")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w80x"]
+atlas = ExtResource("6_resae")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rq60"]
+atlas = ExtResource("6_resae")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mea0f"]
+atlas = ExtResource("6_resae")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smff8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bmqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pc54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wydo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxdkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w80x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rq60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mea0f")
+}],
+"loop": true,
+"name": &"loop",
+"speed": 10.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xa56p"]
+shader = ExtResource("1_ggi36")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 10.0
+
+[sub_resource type="Curve" id="Curve_xa56p"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.277344, 1), 0.0, 0.0, 0, 0, Vector2(0.777344, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cunny"]
+atlas = ExtResource("3_resae")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa56p"]
+atlas = ExtResource("3_resae")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_getpf"]
+atlas = ExtResource("3_resae")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqrk0"]
+atlas = ExtResource("3_resae")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0obc6"]
+atlas = ExtResource("3_resae")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdfmq"]
+atlas = ExtResource("3_resae")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwon7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cunny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa56p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_getpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqrk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0obc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdfmq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="pauseLayer" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_b65vw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../MarginContainer")
+libraries = {
+&"": SubResource("AnimationLibrary_cunny")
+}
+
+[node name="cursorSprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_smff8")
+animation = &"loop"
+autoplay = "loop"
+frame_progress = 0.508467
+offset = Vector2(-64, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/Control"]
+material = SubResource("ShaderMaterial_xa56p")
+layout_mode = 2
+offset_left = 1279.0
+offset_top = 720.0
+offset_right = 2559.0
+offset_bottom = 1440.0
+scale = Vector2(-1, -1)
+color = Color(0, 0, 0.0745098, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="MarginContainer"]
+position = Vector2(640, 681)
+emitting = false
+amount = 5
+texture = ExtResource("2_b65vw")
+lifetime = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(640, 128)
+gravity = Vector2(0, -150)
+angular_velocity_min = -16.0
+angular_velocity_max = 16.0
+scale_amount_curve = SubResource("Curve_xa56p")
+color = Color(1, 1, 1, 0.588235)
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 200
+
+[node name="delionControl" type="Control" parent="MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MarginContainer2/delionControl"]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_vwon7")
+autoplay = "default"
+frame_progress = 0.159837
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 32
+
+[node name="masterVolumeControl" type="Control" parent="MarginContainer2/VBoxContainer2"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/VBoxContainer2/masterVolumeControl"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 512.0
+offset_top = -3.5
+offset_right = 512.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "volumen maestro"
+horizontal_alignment = 1
+
+[node name="masterVolumeSlider" type="HSlider" parent="MarginContainer2/VBoxContainer2/masterVolumeControl/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("4_8bmqh")
+max_value = 1.0
+step = 0.25
+value = 0.5
+
+[node name="musicVolumeControl" type="Control" parent="MarginContainer2/VBoxContainer2"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/VBoxContainer2/musicVolumeControl"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 512.0
+offset_top = -3.5
+offset_right = 512.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "volumen musica"
+horizontal_alignment = 1
+
+[node name="musicVolumeSlider" type="HSlider" parent="MarginContainer2/VBoxContainer2/musicVolumeControl/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("4_8bmqh")
+max_value = 1.0
+step = 0.25
+value = 0.5
+
+[node name="effectsVolumeControl" type="Control" parent="MarginContainer2/VBoxContainer2"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/VBoxContainer2/effectsVolumeControl"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 512.0
+offset_top = -3.5
+offset_right = 512.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "volumen efectos"
+horizontal_alignment = 1
+
+[node name="effectsVolumeControl" type="HSlider" parent="MarginContainer2/VBoxContainer2/effectsVolumeControl/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("4_8bmqh")
+max_value = 1.0
+step = 0.25
+value = 0.5
+
+[node name="MarginContainer3" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="Control" type="Control" parent="MarginContainer3"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="closeLabel" type="Label" parent="MarginContainer3/Control"]
+unique_name_in_owner = true
+layout_mode = 2
+offset_left = -337.0
+offset_top = -77.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 16
+theme_override_constants/shadow_offset_y = 16
+theme_override_font_sizes/font_size = 96
+text = "cerrar"

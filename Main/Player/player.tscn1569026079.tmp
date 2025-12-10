@@ -1,0 +1,138 @@
+[gd_scene load_steps=11 format=3 uid="uid://b7add2r8de8kq"]
+
+[ext_resource type="Script" uid="uid://dtp1p4d287bsd" path="res://Main/Player/player.gd" id="1_8hbiy"]
+[ext_resource type="Texture2D" uid="uid://dt3fui54tyw1e" path="res://icon.svg" id="1_u6saw"]
+[ext_resource type="Script" uid="uid://cl7kess0227gh" path="res://Main/Player/cipsControl.gd" id="3_1crik"]
+[ext_resource type="PackedScene" uid="uid://b7noiodu7qta6" path="res://Main/Player/Cips/Cip.tscn" id="3_kwyrm"]
+[ext_resource type="AudioStream" uid="uid://dj1ho7jg023lm" path="res://Assets/SFX/air_propulsion01.wav" id="5_b2fwe"]
+[ext_resource type="PackedScene" uid="uid://d2isrxmdjtvtm" path="res://Main/Nodes/Trail2D/Trail2D.tscn" id="6_jbntb"]
+
+[sub_resource type="Animation" id="Animation_b2fwe"]
+resource_name = "flying"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jbntb"]
+_data = {
+&"flying": SubResource("Animation_b2fwe")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hbiy"]
+radius = 64.0
+
+[sub_resource type="Curve" id="Curve_0tgs8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_8hbiy")
+max_speed = Vector2(750, 750)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jbntb")
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+limit_left = 0
+limit_bottom = 720
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="debugMargin" type="MarginContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/debugMargin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="velocityLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="canJumpLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="stateLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="HUDMargin" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="flyingBar" type="ProgressBar" parent="CanvasLayer/HUDMargin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+max_value = 5.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_u6saw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8hbiy")
+
+[node name="Timers" type="Node2D" parent="."]
+
+[node name="jumpToFlyDelay" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[node name="flyingTimer" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
+[node name="cipTimer" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+
+[node name="Cips" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_1crik")
+
+[node name="Cip" parent="Cips" instance=ExtResource("3_kwyrm")]
+
+[node name="Cip2" parent="Cips" instance=ExtResource("3_kwyrm")]
+
+[node name="Cip3" parent="Cips" instance=ExtResource("3_kwyrm")]
+
+[node name="Cip4" parent="Cips" instance=ExtResource("3_kwyrm")]
+
+[node name="Cip5" parent="Cips" instance=ExtResource("3_kwyrm")]
+
+[node name="SFX" type="Node2D" parent="."]
+
+[node name="propulsionSFX" type="AudioStreamPlayer2D" parent="SFX"]
+unique_name_in_owner = true
+stream = ExtResource("5_b2fwe")
+
+[node name="Trail2d" parent="." instance=ExtResource("6_jbntb")]
+width = 48.0
+width_curve = SubResource("Curve_0tgs8")
+
+[connection signal="timeout" from="Timers/jumpToFlyDelay" to="." method="_on_jump_to_fly_delay_timeout"]
+[connection signal="timeout" from="Timers/flyingTimer" to="." method="_on_flying_timer_timeout"]
+[connection signal="timeout" from="Timers/cipTimer" to="." method="_on_cip_timer_timeout"]

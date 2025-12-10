@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvpkpmvfc5pkp"]
+
+[ext_resource type="SpriteFrames" uid="uid://t1v4rvwbqrl0" path="res://Main/WorldElements/Mill/mill_animations.tres" id="1_d38jn"]
+[ext_resource type="Script" uid="uid://bl701ha0p36c4" path="res://Main/WorldElements/Mill/mill.gd" id="2_g76q1"]
+[ext_resource type="PackedScene" uid="uid://dd11lusvxi0a7" path="res://Main/Nodes/blowableArea/blowableArea.tscn" id="3_skhjb"]
+
+[node name="millNode" type="Node2D"]
+script = ExtResource("2_g76q1")
+
+[node name="MillStick" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_d38jn")
+animation = &"stick_default"
+frame_progress = 0.283295
+centered = false
+offset = Vector2(-64, -128)
+
+[node name="MillSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -82)
+sprite_frames = ExtResource("1_d38jn")
+animation = &"mill"
+autoplay = "mill"
+frame_progress = 0.404889
+
+[node name="BlowableArea" parent="." instance=ExtResource("3_skhjb")]
+position = Vector2(0, -80)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0, -80)
+scale = Vector2(6.4, 8)
+
+[connection signal="start_receiving_wind" from="BlowableArea" to="." method="_on_blowable_area_start_receiving_wind"]
+[connection signal="stop_receiving_wind" from="BlowableArea" to="." method="_on_blowable_area_stop_receiving_wind"]

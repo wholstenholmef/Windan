@@ -1,0 +1,483 @@
+[gd_scene load_steps=16 format=3 uid="uid://b7add2r8de8kq"]
+
+[ext_resource type="Script" uid="uid://dtp1p4d287bsd" path="res://Main/Player/player.gd" id="1_8hbiy"]
+[ext_resource type="Texture2D" uid="uid://dt3fui54tyw1e" path="res://icon.svg" id="1_u6saw"]
+[ext_resource type="Texture2D" uid="uid://vstb5dahscej" path="res://Assets/Player/Viento.png" id="2_0tgs8"]
+[ext_resource type="PackedScene" uid="uid://b88xhvs4bbx06" path="res://Main/Player/Cips/cip_marker.tscn" id="2_jbntb"]
+[ext_resource type="AudioStream" uid="uid://dj1ho7jg023lm" path="res://Assets/SFX/air_propulsion01.wav" id="5_b2fwe"]
+[ext_resource type="PackedScene" uid="uid://d2isrxmdjtvtm" path="res://Main/Nodes/Trail2D/Trail2D.tscn" id="6_jbntb"]
+
+[sub_resource type="Animation" id="Animation_0tgs8"]
+resource_name = "loop"
+length = 7.7
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CipMarker:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.26667, 2.49896, 2.5, 3.76563, 4.99896, 5, 5.00104, 5.00208, 6.3, 6.30104, 7.5, 7.50104, 7.50208, 7.50312, 8.80104, 8.80208, 10, 10.001, 10.0021, 10.0031, 11.301, 11.3021, 12.5, 12.501, 12.5021, 12.5031, 13.801, 13.8021, 15, 15.001, 15.0021, 15.0031, 16.301, 16.3021, 17.501, 17.5021, 17.5031),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CipMarker2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 1.56667, 2.79896, 2.8, 4.06563, 5.29896, 5.3, 5.30104, 5.30208, 6.6, 6.60104, 7.8, 7.80104, 7.80208, 7.80312, 9.10104, 9.10208, 10.3, 10.301, 10.3021, 10.3031, 11.601, 11.6021, 12.8, 12.801, 12.8021, 12.8031, 14.101, 14.1021, 15.3, 15.301, 15.3021, 15.3031, 16.601, 16.6021, 17.801, 17.8021, 17.8031),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CipMarker3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6, 1.86667, 3.09896, 3.1, 4.36563, 5.59896, 5.6, 5.60104, 5.60208, 6.9, 6.90104, 8.1, 8.10104, 8.10208, 8.10312, 9.40104, 9.40208, 10.6, 10.601, 10.6021, 10.6031, 11.901, 11.9021, 13.1, 13.101, 13.1021, 13.1031, 14.401, 14.4021, 15.6, 15.601, 15.6021, 15.6031, 16.901, 16.9021, 18.101, 18.1021, 18.1031),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CipMarker4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2.26667, 3.49896, 3.5, 4.76563, 5.99896, 6, 6.00104, 6.00208, 7.3, 7.30104, 8.5, 8.50104, 8.50208, 8.50311, 9.80104, 9.80208, 11, 11.001, 11.0021, 11.0031, 12.301, 12.3021, 13.5, 13.501, 13.5021, 13.5031, 14.801, 14.8021, 16, 16.001, 16.0021, 16.0031, 17.301, 17.3021, 18.501, 18.5021, 18.5031),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CipMarker5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.4, 2.66667, 3.89896, 3.9, 5.16563, 6.39896, 6.4, 6.40104, 6.40208, 7.7, 7.70104, 8.9, 8.90104, 8.90208, 8.90312, 10.201, 10.2021, 11.4, 11.401, 11.4021, 11.4031, 12.701, 12.7021, 13.9, 13.901, 13.9021, 13.9031, 15.201, 15.2021, 16.4, 16.401, 16.4021, 16.4031, 17.701, 17.7021, 18.901, 18.9021, 18.9031),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(48, 0), Vector2(48, 0), Vector2(-48, 0), Vector2(-48, 0), Vector2(-48, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qn1bl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CipMarker:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CipMarker2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CipMarker3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CipMarker4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CipMarker5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y2cg6"]
+_data = {
+&"RESET": SubResource("Animation_qn1bl"),
+&"loop": SubResource("Animation_0tgs8")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hbiy"]
+radius = 60.0
+
+[sub_resource type="Animation" id="Animation_jbntb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spurs/upperSpur:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -76)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spurs/upperSpur:z_index")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spurs/downSpur:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 76)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spurs/downSpur:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("Spurs/upperSpur:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = false
+tracks/5/path = NodePath("Spurs/downSpur:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_b2fwe"]
+resource_name = "flying"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spurs/upperSpur:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(0, -76), Vector2(0, 76), Vector2(0, -76)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spurs/upperSpur:z_index")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, -1, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spurs/downSpur:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(0, 76), Vector2(0, -76), Vector2(0, 76)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spurs/downSpur:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("Spurs/upperSpur:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1, 1), Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = false
+tracks/5/path = NodePath("Spurs/downSpur:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jbntb"]
+_data = {
+&"RESET": SubResource("Animation_jbntb"),
+&"flying": SubResource("Animation_b2fwe")
+}
+
+[sub_resource type="Curve" id="Curve_0tgs8"]
+_data = [Vector2(0, 0), 0.0, 1.4, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jbntb"]
+radius = 68.1836
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_8hbiy")
+default_speed = 600
+default_flying_speed = 30
+default_max_speed = Vector2(700, 700)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+limit_left = 0
+limit_bottom = 720
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../cipsNode")
+libraries = {
+&"": SubResource("AnimationLibrary_y2cg6")
+}
+autoplay = "loop"
+
+[node name="cipsNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -64)
+
+[node name="CipMarker" parent="cipsNode" instance=ExtResource("2_jbntb")]
+unique_name_in_owner = true
+
+[node name="CipMarker2" parent="cipsNode" instance=ExtResource("2_jbntb")]
+unique_name_in_owner = true
+
+[node name="CipMarker3" parent="cipsNode" instance=ExtResource("2_jbntb")]
+unique_name_in_owner = true
+
+[node name="CipMarker4" parent="cipsNode" instance=ExtResource("2_jbntb")]
+unique_name_in_owner = true
+
+[node name="CipMarker5" parent="cipsNode" instance=ExtResource("2_jbntb")]
+unique_name_in_owner = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="debugMargin" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/debugMargin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="velocityLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="canJumpLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="stateLabel" type="Label" parent="CanvasLayer/debugMargin/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="HUDMargin" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="flyingBar" type="ProgressBar" parent="CanvasLayer/HUDMargin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+max_value = 5.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_0tgs8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8hbiy")
+
+[node name="Timers" type="Node2D" parent="."]
+
+[node name="jumpToFlyDelay" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[node name="flyingTimer" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
+[node name="cipTimer" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 0.8
+
+[node name="turboTimer" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="SFX" type="Node2D" parent="."]
+
+[node name="propulsionSFX" type="AudioStreamPlayer2D" parent="SFX"]
+unique_name_in_owner = true
+stream = ExtResource("5_b2fwe")
+
+[node name="Spurs" type="Node2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+
+[node name="spurAnimationPlayer" type="AnimationPlayer" parent="Spurs"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_jbntb")
+}
+
+[node name="upperSpur" type="Marker2D" parent="Spurs"]
+position = Vector2(0, -76)
+
+[node name="upperTrail2D" parent="Spurs/upperSpur" instance=ExtResource("6_jbntb")]
+unique_name_in_owner = true
+width = 32.0
+width_curve = SubResource("Curve_0tgs8")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Spurs/upperSpur"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_u6saw")
+
+[node name="downSpur" type="Marker2D" parent="Spurs"]
+position = Vector2(0, 76)
+
+[node name="downTrail2D" parent="Spurs/downSpur" instance=ExtResource("6_jbntb")]
+unique_name_in_owner = true
+width = 32.0
+width_curve = SubResource("Curve_0tgs8")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Spurs/downSpur/downTrail2D"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_u6saw")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_jbntb")
+
+[connection signal="timeout" from="Timers/jumpToFlyDelay" to="." method="_on_jump_to_fly_delay_timeout"]
+[connection signal="timeout" from="Timers/flyingTimer" to="." method="_on_flying_timer_timeout"]
+[connection signal="timeout" from="Timers/cipTimer" to="." method="_on_cip_timer_timeout"]
+[connection signal="timeout" from="Timers/turboTimer" to="." method="_on_turbo_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2D_area_entered"]

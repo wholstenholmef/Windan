@@ -1,0 +1,248 @@
+[gd_scene load_steps=27 format=3 uid="uid://badb85hfxc2xi"]
+
+[ext_resource type="Script" uid="uid://dp7i6d0cjg1qx" path="res://Main/Nodes/loadingNode/loading_node.gd" id="1_imkn5"]
+[ext_resource type="PackedScene" uid="uid://d2isrxmdjtvtm" path="res://Main/Nodes/Trail2D/Trail2D.tscn" id="2_6ofgv"]
+[ext_resource type="FontFile" uid="uid://di5pe18nf3f6e" path="res://Assets/Wals-Regular.ttf" id="3_424e7"]
+[ext_resource type="Script" uid="uid://uct68f1dbth0" path="res://Main/Player/mainCamera/camera_2d.gd" id="3_xmubg"]
+[ext_resource type="Texture2D" uid="uid://bm6swnidxx6mn" path="res://Assets/Levels/level1S1.png" id="4_ac7mu"]
+[ext_resource type="Texture2D" uid="uid://dyww3tvwpwc7v" path="res://Assets/Player/player_white_walk.png" id="4_j8bl5"]
+[ext_resource type="Texture2D" uid="uid://dd2sq11uxn67k" path="res://Assets/Levels/level1S2.png" id="5_sp8dv"]
+[ext_resource type="PackedScene" uid="uid://b7add2r8de8kq" path="res://Main/Player/player.tscn" id="6_sp8dv"]
+[ext_resource type="Shader" uid="uid://cvn8e3dvg0qtx" path="res://Main/godray.gdshader" id="8_wfwro"]
+[ext_resource type="Texture2D" uid="uid://07bh6ctvm2is" path="res://Assets/Levels/level1S3.png" id="8_wxuc4"]
+[ext_resource type="Texture2D" uid="uid://bt4xj36gdtdxk" path="res://Assets/Levels/level1S4.png" id="9_80ker"]
+[ext_resource type="Texture2D" uid="uid://c2f7bggduklim" path="res://Assets/Levels/level1S5.png" id="10_fwln5"]
+[ext_resource type="Texture2D" uid="uid://cnt4e8nx54e1w" path="res://Assets/Levels/level1S7.png" id="11_la2qn"]
+[ext_resource type="Texture2D" uid="uid://bia412af8uwlq" path="res://Assets/Levels/Level1S6.png" id="12_vhc08"]
+[ext_resource type="Texture2D" uid="uid://cvdifort4udku" path="res://Assets/Player/player_sheet.png" id="13_80ker"]
+
+[sub_resource type="Animation" id="Animation_6ofgv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marker1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(64, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marker2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(64, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_imkn5"]
+resource_name = "default"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marker1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(64, 64), Vector2(1216, 64), Vector2(64, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marker2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(64, 64), Vector2(64, 656), Vector2(64, 64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ofgv"]
+_data = {
+&"RESET": SubResource("Animation_6ofgv"),
+&"default": SubResource("Animation_imkn5")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ac7mu"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp8dv"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_424e7"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfwro"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmubg"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvu0q"]
+atlas = ExtResource("4_j8bl5")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5wfx7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ac7mu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp8dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_424e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfwro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmubg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvu0q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xmubg"]
+shader = ExtResource("8_wfwro")
+shader_parameter/angle = 0.48
+shader_parameter/position = 0.275
+shader_parameter/spread = 0.44
+shader_parameter/cutoff = 0.11
+shader_parameter/falloff = 0.45
+shader_parameter/edge_fade = 0.35
+shader_parameter/speed = 1.0
+shader_parameter/ray1_density = 8.0
+shader_parameter/ray2_density = 30.0
+shader_parameter/ray2_intensity = 0.2
+shader_parameter/color = Color(1, 0.9, 0.65, 0.8)
+shader_parameter/hdr = false
+shader_parameter/seed = 5.0
+
+[node name="loadingNode" type="Node2D"]
+script = ExtResource("1_imkn5")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_6ofgv")
+}
+autoplay = "default"
+
+[node name="Marker1" type="Marker2D" parent="."]
+position = Vector2(64, 64)
+
+[node name="Trail2d" parent="Marker1" instance=ExtResource("2_6ofgv")]
+
+[node name="Marker2" type="Marker2D" parent="."]
+position = Vector2(64, 64)
+
+[node name="Trail2d" parent="Marker2" instance=ExtResource("2_6ofgv")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.15, 0.15)
+script = ExtResource("3_xmubg")
+metadata/_custom_type_script = "uid://uct68f1dbth0"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer"]
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_fonts/normal_font = ExtResource("3_424e7")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[wave] Loading"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/MarginContainer/MarginContainer"]
+position = Vector2(1160, 523)
+sprite_frames = SubResource("SpriteFrames_5wfx7")
+autoplay = "default"
+frame_progress = 0.741161
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("4_ac7mu")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("5_sp8dv")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+texture = ExtResource("8_wxuc4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+texture = ExtResource("9_80ker")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+texture = ExtResource("10_fwln5")
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+texture = ExtResource("12_vhc08")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+texture = ExtResource("11_la2qn")
+
+[node name="Sprite2D8" type="Sprite2D" parent="."]
+texture = ExtResource("13_80ker")
+
+[node name="Player" parent="." instance=ExtResource("6_sp8dv")]
+indeterminate = false
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 5
+z_as_relative = false
+material = SubResource("ShaderMaterial_xmubg")
+offset_left = -390.0
+offset_top = -689.0
+offset_right = 599.0
+offset_bottom = 524.0
+rotation = 0.171711
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

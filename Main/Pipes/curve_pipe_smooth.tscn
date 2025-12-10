@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://tue0gpuxxicl"]
+
+[ext_resource type="PackedScene" uid="uid://pxy670peaufb" path="res://Main/Pipes/pipeBase.tscn" id="1_31uwi"]
+[ext_resource type="Texture2D" uid="uid://cx6nlwr0wrdl4" path="res://Assets/Pipes/tube_curve_smooth.png" id="2_1aaom"]
+
+[node name="PipeBase" instance=ExtResource("1_31uwi")]
+
+[node name="backSprite" parent="." index="0"]
+texture = ExtResource("2_1aaom")
+hframes = 2
+frame = 1
+
+[node name="frontSprite" parent="." index="1"]
+texture = ExtResource("2_1aaom")
+hframes = 2
+
+[node name="CollisionPolygon2D" parent="." index="2"]
+polygon = PackedVector2Array(312, -495, 314, -547, 102, -544, -13, -524, -134, -471, -293, -343, -360, -180, -390, 35, -370, 214, -316, 339, -174, 473, -2, 540, 175, 557, 305, 558, 299, 511, 76, 517, -81, 477, -173, 439, -320, 282, -338, 138, -350, -54, -294, -258, -194, -367, -94, -442, 71, -483)
+
+[node name="CollisionPolygon2D2" parent="." index="3"]
+polygon = PackedVector2Array(291, -260, 292, -210, 165, -210, 14, -168, -73, -41, -69, 88, -17, 161, 116, 211, 274, 230, 344, 218, 346, 282, 163, 294, -35, 204, -123, 114, -121, -54, -75, -149, 30, -212, 151, -245)

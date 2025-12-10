@@ -1,0 +1,451 @@
+[gd_scene load_steps=31 format=4 uid="uid://cc4xlylubu4av"]
+
+[ext_resource type="Texture2D" uid="uid://bm6swnidxx6mn" path="res://Assets/Levels/level1.png" id="1_q6qq5"]
+[ext_resource type="Script" uid="uid://dlby0t704f0bx" path="res://Main/level_1.gd" id="1_s2pdy"]
+[ext_resource type="PackedScene" uid="uid://cwtfhqpu1tcmi" path="res://Main/Environment/foliage/foliage_base.tscn" id="2_5e435"]
+[ext_resource type="PackedScene" uid="uid://c8mwqyujvue6j" path="res://Main/Player/mainCamera/camera_2d.tscn" id="2_a4j81"]
+[ext_resource type="Texture2D" uid="uid://nhugjh02ettm" path="res://Assets/backgrounds/wrinked_paper_texture.png" id="2_fsc6s"]
+[ext_resource type="PackedScene" uid="uid://b7add2r8de8kq" path="res://Main/Player/player.tscn" id="2_qgdha"]
+[ext_resource type="Texture2D" uid="uid://dgohl68iybnfn" path="res://Assets/logo.png" id="3_eh8ri"]
+[ext_resource type="Script" uid="uid://cxqpq0sa3mwxt" path="res://Main/Menus/introMenu/intro_menu.gd" id="3_iaftq"]
+[ext_resource type="Texture2D" uid="uid://d2vxbyw2oiqhv" path="res://Assets/Levels/level0.png" id="4_3ov44"]
+[ext_resource type="Texture2D" uid="uid://bns157ysd4x5o" path="res://Assets/Environment/tree_sheet.png" id="4_a3pm3"]
+[ext_resource type="Texture2D" uid="uid://8vvjxfo2qnr7" path="res://Assets/backgrounds/intro_background.png" id="4_u27cy"]
+[ext_resource type="FontFile" uid="uid://di5pe18nf3f6e" path="res://Assets/Wals-Regular.ttf" id="4_unly4"]
+[ext_resource type="Texture2D" uid="uid://dd2sq11uxn67k" path="res://Assets/Levels/level2.png" id="5_fsc6s"]
+[ext_resource type="PackedScene" uid="uid://b7noiodu7qta6" path="res://Main/Player/Cips/Cip.tscn" id="6_a3pm3"]
+[ext_resource type="Texture2D" uid="uid://dylua7cmfs5ty" path="res://Assets/Levels/level1_roof.png" id="6_iw48s"]
+[ext_resource type="Texture2D" uid="uid://dt3fui54tyw1e" path="res://icon.svg" id="7_0peh3"]
+[ext_resource type="PackedScene" uid="uid://mn2e2ibtmnxy" path="res://Main/WorldElements/turboRing/turboRing.tscn" id="8_4fpi2"]
+[ext_resource type="PackedScene" uid="uid://dpvlo7o32shyb" path="res://Main/Nodes/cameraMarker/cameraMarker.tscn" id="9_ydb3d"]
+
+[sub_resource type="Animation" id="Animation_iw48s"]
+resource_name = "intro_play_game"
+length = 5.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mainCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(809, -3270), Vector2(809, 325)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mainCamera")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_indeterminate"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("mainCamera")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [NodePath("../cameraMarkers/CameraMarker")],
+"method": &"retarget_nodepath"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a4j81"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mainCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(809, -3270)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("introMenu/Cip:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5708]
+}
+
+[sub_resource type="Animation" id="Animation_1f5kh"]
+resource_name = "menu_loop"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mainCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(809, -3270)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mainCamera")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_indeterminate"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("introMenu/Cip:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2, 1),
+"update": 0,
+"values": [-1.5708, -1.39626, -1.5708, -1.74533, -1.5708]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1f5kh"]
+_data = {
+&"RESET": SubResource("Animation_a4j81"),
+&"intro_play_game": SubResource("Animation_iw48s"),
+&"menu_loop": SubResource("Animation_1f5kh")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u27cy"]
+atlas = ExtResource("4_a3pm3")
+region = Rect2(0, 0, 674, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7vfi"]
+atlas = ExtResource("4_a3pm3")
+region = Rect2(674, 0, 674, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pa2je"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u27cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7vfi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4fpi2"]
+texture = ExtResource("7_0peh3")
+texture_region_size = Vector2i(128, 128)
+use_texture_padding = false
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_ydb3d"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/3 = SubResource("TileSetAtlasSource_4fpi2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ydb3d"]
+size = Vector2(911, 555)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ydb3d"]
+radius = 350.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ov44"]
+size = Vector2(1023, 1316)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_s2pdy")
+
+[node name="mainCamera" parent="." instance=ExtResource("2_a4j81")]
+position = Vector2(809, -3270)
+
+[node name="introMenu" type="Node2D" parent="."]
+script = ExtResource("3_iaftq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="introMenu"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_1f5kh")
+}
+autoplay = "menu_loop"
+
+[node name="backgroundSprite" type="Sprite2D" parent="introMenu"]
+position = Vector2(169, -3631.21)
+texture = ExtResource("4_u27cy")
+centered = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="introMenu"]
+position = Vector2(570, -3267)
+sprite_frames = SubResource("SpriteFrames_pa2je")
+autoplay = "default"
+frame_progress = 0.634517
+
+[node name="logoSprite" type="Sprite2D" parent="introMenu"]
+position = Vector2(1109, -3412)
+texture = ExtResource("3_eh8ri")
+
+[node name="cursorSprite" type="Sprite2D" parent="introMenu"]
+unique_name_in_owner = true
+position = Vector2(1074, -3157)
+texture = ExtResource("7_0peh3")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="introMenu"]
+offset_left = 1001.0
+offset_top = -3193.0
+offset_right = 1422.0
+offset_bottom = -2993.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+alignment = 1
+
+[node name="startMargin" type="MarginContainer" parent="introMenu/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Button" type="Button" parent="introMenu/VBoxContainer/startMargin"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+flat = true
+
+[node name="Label" type="Label" parent="introMenu/VBoxContainer/startMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+text = "Empezar"
+
+[node name="optionsMargin" type="MarginContainer" parent="introMenu/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Button" type="Button" parent="introMenu/VBoxContainer/optionsMargin"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+flat = true
+
+[node name="Label" type="Label" parent="introMenu/VBoxContainer/optionsMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+text = "PREFERENCIAS"
+
+[node name="creditsMargin" type="MarginContainer" parent="introMenu/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Button" type="Button" parent="introMenu/VBoxContainer/creditsMargin"]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+flat = true
+
+[node name="Label" type="Label" parent="introMenu/VBoxContainer/creditsMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.843137, 0.533333, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("4_unly4")
+theme_override_font_sizes/font_size = 64
+text = "Creditos"
+
+[node name="Cip" parent="introMenu" instance=ExtResource("6_a3pm3")]
+position = Vector2(881, -3009)
+rotation = -1.5708
+indeterminate = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(2000, 1500)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer"]
+modulate = Color(0.2, 0.211765, 0.639216, 1)
+texture_repeat = 2
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_fsc6s")
+centered = false
+
+[node name="Environment" type="Node2D" parent="."]
+position = Vector2(75, -38)
+
+[node name="foliageBase" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(913, 623)
+rotation = -0.200713
+
+[node name="foliageBase5" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(4858, 927)
+rotation = -0.200713
+
+[node name="foliageBase6" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(5300, 928)
+rotation = 0.471239
+
+[node name="foliageBase7" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(3994, 678)
+rotation = 1.28282
+
+[node name="foliageBase2" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(501, 639)
+rotation = 0.165806
+
+[node name="foliageBase3" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(2072, 587)
+
+[node name="foliageBase4" parent="Environment" instance=ExtResource("2_5e435")]
+position = Vector2(2312, 39)
+scale = Vector2(1, -1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(801, -1835)
+texture = ExtResource("4_3ov44")
+
+[node name="segment01" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, -495)
+texture = ExtResource("1_q6qq5")
+centered = false
+
+[node name="segment01Roof" type="Sprite2D" parent="segment01"]
+position = Vector2(818, 192)
+texture = ExtResource("6_iw48s")
+
+[node name="segment02" type="Sprite2D" parent="."]
+position = Vector2(4945, 324)
+texture = ExtResource("5_fsc6s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(179, 44)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(0, -550)
+polygon = PackedVector2Array(147, 370, 238, 740, 234, 857, 257, 1058, 351, 1100, 450, 1116, 614, 1123, 810, 1092, 882, 1043, 1104, 1012, 1212, 1004, 1417, 988, 1883, 1042, 1968, 1056, 2257, 1078, 2362, 1067, 2357, 963, 2640, 969, 2662, 1053, 2827, 1091, 3121, 1047, 3129, 994, 3411, 955, 3437, 1000, 3591, 1003, 3588, 965, 3541, 856, 3849, 819, 3846, 1025, 3893, 1177, 3867, 1419, 3948, 1474, 4425, 1425, 4613, 1487, 4696, 1434, 4814, 1462, 4954, 1477, 5130, 1451, 5225, 1422, 5322, 1491, 5542, 1528, 5765, 1507, 6037, 1528, 6216, 1464, 6418, 1472, 6444, 2053, -38, 2053, -40, -77, 6414, -69, 6414, 158, 6060, 306, 5862, 583, 5912, 918, 5797, 1126, 5575, 1121, 5469, 995, 5527, 542, 5168, 220, 4812, 288, 4560, 506, 4517, 913, 4547, 1036, 4370, 1177, 4212, 1052, 4244, 933, 4132, 674, 4187, 381, 4067, 159, 3935, 111, 3362, 425, 3123, 393, 2930, 473, 2577, 255, 2365, 373, 2190, 520, 2051, 440, 1903, 578, 1675, 601, 1506, 533, 1205, 613, 1110, 493, 1142, 352, 1127.6, 326.581, 1040, 172, 732, 117, 457, 180)
+
+[node name="Player" parent="." instance=ExtResource("2_qgdha")]
+position = Vector2(809, 471)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA0APz/AwAAAAAAAAAzAPz/AwAAAAAAAAA0APv/AwAAAAAAAAAzAPv/AwAAAAAAAAA1APz/AwAAAAAAAAA2APz/AwAAAAAAAAA2APv/AwAAAAAAAAA1APv/AwAAAAAAAAA3APz/AwAAAAAAAAAzAAcAAwAAAAAAAAAzAAgAAwAAAAAAAAAzAAkAAwAAAAAAAAA0AAkAAwAAAAAAAAA1AAkAAwAAAAAAAAA2AAkAAwAAAAAAAAA2AAgAAwAAAAAAAAA3AAgAAwAAAAAAAAA3AAcAAwAAAAAAAAA3AAYAAwAAAAAAAAA2AAYAAwAAAAAAAAA1AAcAAwAAAAAAAAA0AAgAAwAAAAAAAAA1AAgAAwAAAAAAAAA0AAcAAwAAAAAAAAA2AAcAAwAAAAAAAAA2AAUAAwAAAAAAAAA3AAUAAwAAAAAAAAA3AAQAAwAAAAAAAAA3AAMAAwAAAAAAAAA3AAIAAwAAAAAAAAA3AAEAAwAAAAAAAAA3AAAAAwAAAAAAAAA4AAAAAwAAAAAAAAA5AAAAAwAAAAAAAAA5AAEAAwAAAAAAAAA5AAIAAwAAAAAAAAA4AAIAAwAAAAAAAAA4AAMAAwAAAAAAAAA4AAQAAwAAAAAAAAA4AAUAAwAAAAAAAAA4AAYAAwAAAAAAAAA4AAEAAwAAAAAAAAA4AAcAAwAAAAAAAAA5AAcAAwAAAAAAAAA5AAYAAwAAAAAAAAA5AAUAAwAAAAAAAAA5AAQAAwAAAAAAAAA5AAMAAwAAAAAAAAA1AAYAAwAAAAAAAAA2AAQAAwAAAAAAAAA4APz/AwAAAAAAAAA4APv/AwAAAAAAAAA3APv/AwAAAAAAAAA5APv/AwAAAAAAAAA6APv/AwAAAAAAAAA7APv/AwAAAAAAAAA6AAAAAwAAAAAAAAA6AAEAAwAAAAAAAAA7AAEAAwAAAAAAAAA7AAIAAwAAAAAAAAA8AAEAAwAAAAAAAAA9AAAAAwAAAAAAAAA8AAAAAwAAAAAAAAA7AAAAAwAAAAAAAAA9AAEAAwAAAAAAAAA6AAIAAwAAAAAAAAA8AAIAAwAAAAAAAAA+AAEAAwAAAAAAAAA/AAEAAwAAAAAAAAA/AAAAAwAAAAAAAAA+AAAAAwAAAAAAAAA3APr/AwAAAAAAAAA4APr/AwAAAAAAAAA5APr/AwAAAAAAAAA6APr/AwAAAAAAAAA6APn/AwAAAAAAAAA7APn/AwAAAAAAAAA8APn/AwAAAAAAAAA9APn/AwAAAAAAAAA+APn/AwAAAAAAAAA8APr/AwAAAAAAAAA7APr/AwAAAAAAAAA2APr/AwAAAAAAAAA4APn/AwAAAAAAAAA5APn/AwAAAAAAAAA9APr/AwAAAAAAAAA+APr/AwAAAAAAAAA/APr/AwAAAAAAAABAAPr/AwAAAAAAAABBAPr/AwAAAAAAAABCAPr/AwAAAAAAAABCAPn/AwAAAAAAAABAAPn/AwAAAAAAAAA/APn/AwAAAAAAAABBAPn/AwAAAAAAAABAAAAAAwAAAAAAAABBAAAAAwAAAAAAAABCAAAAAwAAAAAAAABDAAAAAwAAAAAAAABCAAEAAwAAAAAAAABCAPj/AwAAAAAAAABCAPb/AwAAAAAAAABCAPf/AwAAAAAAAABDAPT/AwAAAAAAAABFAPP/AwAAAAAAAABDAPP/AwAAAAAAAABEAPL/AwAAAAAAAABFAPL/AwAAAAAAAABGAPL/AwAAAAAAAABHAPL/AwAAAAAAAABEAPP/AwAAAAAAAABIAPL/AwAAAAAAAABJAPH/AwAAAAAAAABJAPL/AwAAAAAAAABHAPH/AwAAAAAAAABIAPH/AwAAAAAAAABKAPH/AwAAAAAAAABGAPH/AwAAAAAAAABJAPD/AwAAAAAAAABKAPD/AwAAAAAAAABLAPH/AwAAAAAAAABMAPH/AwAAAAAAAABMAPL/AwAAAAAAAABNAPL/AwAAAAAAAABOAPT/AwAAAAAAAABLAPL/AwAAAAAAAABOAPL/AwAAAAAAAABOAPP/AwAAAAAAAABPAPP/AwAAAAAAAABQAPT/AwAAAAAAAABQAPX/AwAAAAAAAABQAPb/AwAAAAAAAABPAPb/AwAAAAAAAABPAPX/AwAAAAAAAABPAPT/AwAAAAAAAABQAPf/AwAAAAAAAABQAPj/AwAAAAAAAABNAP7/AwAAAAAAAABMAP//AwAAAAAAAABLAP//AwAAAAAAAABLAAAAAwAAAAAAAABKAAAAAwAAAAAAAABJAAAAAwAAAAAAAABJAAEAAwAAAAAAAABIAAEAAwAAAAAAAABHAAEAAwAAAAAAAABGAAEAAwAAAAAAAABFAAEAAwAAAAAAAABEAAEAAwAAAAAAAABEAAAAAwAAAAAAAABFAAAAAwAAAAAAAABGAAAAAwAAAAAAAABHAAAAAwAAAAAAAABIAAAAAwAAAAAAAABMAAAAAwAAAAAAAABNAAAAAwAAAAAAAABOAP//AwAAAAAAAABPAP7/AwAAAAAAAABQAP7/AwAAAAAAAABQAP3/AwAAAAAAAABPAP//AwAAAAAAAABOAAAAAwAAAAAAAABMAAEAAwAAAAAAAABLAAEAAwAAAAAAAABNAP//AwAAAAAAAABOAP7/AwAAAAAAAABPAP3/AwAAAAAAAABPAPz/AwAAAAAAAABQAPz/AwAAAAAAAABQAPv/AwAAAAAAAABQAPr/AwAAAAAAAABRAPv/AwAAAAAAAABRAPz/AwAAAAAAAABRAP3/AwAAAAAAAABOAP3/AwAAAAAAAABCAPP/AwAAAAAAAABCAPT/AwAAAAAAAABBAPT/AwAAAAAAAABBAPX/AwAAAAAAAABBAPb/AwAAAAAAAABCAPX/AwAAAAAAAABBAPf/AwAAAAAAAABBAPj/AwAAAAAAAABFAPH/AwAAAAAAAABDAPL/AwAAAAAAAABCAPL/AwAAAAAAAABDAPH/AwAAAAAAAABEAPH/AwAAAAAAAABAAPb/AwAAAAAAAABAAPX/AwAAAAAAAABAAPT/AwAAAAAAAABAAPP/AwAAAAAAAABBAPP/AwAAAAAAAABHAPD/AwAAAAAAAABIAPD/AwAAAAAAAABLAPD/AwAAAAAAAABMAPD/AwAAAAAAAABKAPL/AwAAAAAAAABNAPP/AwAAAAAAAABRAPf/AwAAAAAAAABRAPj/AwAAAAAAAABRAPn/AwAAAAAAAABRAPr/AwAAAAAAAABRAPb/AwAAAAAAAABQAPn/AwAAAAAAAABJAPj/AwAAAAAAAABJAPn/AwAAAAAAAABIAPn/AwAAAAAAAABIAPj/AwAAAAAAAABHAPj/AwAAAAAAAABHAPn/AwAAAAAAAABIAPf/AwAAAAAAAABHAPf/AwAAAAAAAABJAPf/AwAAAAAAAABKAPr/AwAAAAAAAABJAPr/AwAAAAAAAABIAPr/AwAAAAAAAABHAPr/AwAAAAAAAABKAPn/AwAAAAAAAABKAPj/AwAAAAAAAABKAPf/AwAAAAAAAAA=")
+tile_set = SubResource("TileSet_ydb3d")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="TurboRing" parent="Node2D" instance=ExtResource("8_4fpi2")]
+position = Vector2(9334, -344)
+
+[node name="TurboRing2" parent="Node2D" instance=ExtResource("8_4fpi2")]
+position = Vector2(9923, -799)
+rotation = -1.57079
+
+[node name="TurboRing3" parent="Node2D" instance=ExtResource("8_4fpi2")]
+position = Vector2(9346, -1376)
+rotation = -3.14159
+
+[node name="TurboRing4" parent="Node2D" instance=ExtResource("8_4fpi2")]
+position = Vector2(8828, -825)
+rotation = -4.71238
+
+[node name="cameraMarkers" type="Node2D" parent="."]
+
+[node name="CameraMarker" parent="cameraMarkers" instance=ExtResource("9_ydb3d")]
+position = Vector2(812, 146)
+
+[node name="Marker2D" parent="cameraMarkers/CameraMarker" index="0"]
+position = Vector2(-3, 179)
+
+[node name="CollisionShape2D" parent="cameraMarkers/CameraMarker" index="1"]
+position = Vector2(53.5, 219.5)
+shape = SubResource("RectangleShape2D_ydb3d")
+
+[node name="CameraMarker2" parent="cameraMarkers" instance=ExtResource("9_ydb3d")]
+position = Vector2(2357, 275)
+
+[node name="Marker2D" parent="cameraMarkers/CameraMarker2" index="0"]
+position = Vector2(-68, -29)
+
+[node name="CollisionShape2D" parent="cameraMarkers/CameraMarker2" index="1"]
+shape = SubResource("CircleShape2D_ydb3d")
+
+[node name="CameraMarker3" parent="cameraMarkers" instance=ExtResource("9_ydb3d")]
+position = Vector2(5198, 370)
+zoom_level = 0.75
+
+[node name="Marker2D" parent="cameraMarkers/CameraMarker3" index="0"]
+position = Vector2(-39, 244)
+
+[node name="CollisionShape2D" parent="cameraMarkers/CameraMarker3" index="1"]
+shape = SubResource("RectangleShape2D_3ov44")
+
+[editable path="Environment/foliageBase3"]
+[editable path="Environment/foliageBase4"]
+[editable path="Player"]
+[editable path="cameraMarkers/CameraMarker"]
+[editable path="cameraMarkers/CameraMarker2"]
+[editable path="cameraMarkers/CameraMarker3"]

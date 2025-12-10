@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b88xhvs4bbx06"]
+
+[ext_resource type="PackedScene" uid="uid://b7noiodu7qta6" path="res://Main/Player/Cips/Cip.tscn" id="2_rownn"]
+
+[node name="CipMarker" type="Node2D"]
+
+[node name="Cip" parent="." instance=ExtResource("2_rownn")]

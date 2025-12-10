@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3 uid="uid://dlk35v27an3pd"]
+
+[ext_resource type="AudioStream" uid="uid://c2l3iub8f83ft" path="res://Assets/OST/AWindyZone/windy_zone_main.mp3" id="2_6pgkh"]
+[ext_resource type="AudioStream" uid="uid://c8fvl5mvyhrgr" path="res://Assets/OST/intoWind/into_wind_main.mp3" id="2_ntqer"]
+[ext_resource type="Script" uid="uid://8cbrl56i0e52" path="res://Main/Nodes/musicNode/music_node.gd" id="2_of6g1"]
+[ext_resource type="AudioStream" uid="uid://cxxl71cy2pdr8" path="res://Assets/OST/intoWind/into_wind_flute.mp3" id="3_kmo3b"]
+[ext_resource type="AudioStream" uid="uid://cbh3l1ywhghpe" path="res://Assets/OST/AWindyZone/windy_zone_guitar.mp3" id="3_oms5w"]
+[ext_resource type="AudioStream" uid="uid://flof38ko1mbq" path="res://Assets/OST/SlowDownYesterday/MainSlowDownYesterday.mp3" id="4_pq5cx"]
+[ext_resource type="AudioStream" uid="uid://bqwxg7xw2x7x6" path="res://Assets/OST/SlowDownYesterday/WindsSlowDownYesterday.mp3" id="5_0sm8y"]
+[ext_resource type="AudioStream" uid="uid://dndd3vwmc7vf0" path="res://Assets/OST/NeverGloopy/never_gloopy_main.mp3" id="6_cftn7"]
+[ext_resource type="AudioStream" uid="uid://cbxdnyumph4tq" path="res://Assets/OST/NeverGloopy/never_gloopy_wind.mp3" id="7_dogj3"]
+[ext_resource type="AudioStream" uid="uid://e1vl178rhycx" path="res://Assets/Memes/tictoc.mp3" id="10_oms5w"]
+
+[node name="MusicNode" type="Node"]
+process_mode = 3
+script = ExtResource("2_of6g1")
+
+[node name="aWindyZone" type="Node" parent="."]
+
+[node name="Stream1" type="AudioStreamPlayer" parent="aWindyZone"]
+stream = ExtResource("2_6pgkh")
+volume_db = -18.0
+bus = &"Music"
+
+[node name="Stream2" type="AudioStreamPlayer" parent="aWindyZone"]
+stream = ExtResource("3_oms5w")
+volume_db = -60.0
+bus = &"Music"
+
+[node name="intoWind" type="Node" parent="."]
+
+[node name="Stream1" type="AudioStreamPlayer" parent="intoWind"]
+stream = ExtResource("2_ntqer")
+volume_db = -18.0
+bus = &"Music"
+
+[node name="Stream2" type="AudioStreamPlayer" parent="intoWind"]
+stream = ExtResource("3_kmo3b")
+volume_db = -60.0
+bus = &"Music"
+
+[node name="slowDownYesterday" type="Node" parent="."]
+
+[node name="Stream1" type="AudioStreamPlayer" parent="slowDownYesterday"]
+stream = ExtResource("4_pq5cx")
+volume_db = -18.0
+bus = &"Music"
+
+[node name="Stream2" type="AudioStreamPlayer" parent="slowDownYesterday"]
+stream = ExtResource("5_0sm8y")
+volume_db = -60.0
+bus = &"Music"
+
+[node name="neverGloopy" type="Node" parent="."]
+
+[node name="Stream1" type="AudioStreamPlayer" parent="neverGloopy"]
+stream = ExtResource("6_cftn7")
+bus = &"Music"
+
+[node name="Stream2" type="AudioStreamPlayer" parent="neverGloopy"]
+stream = ExtResource("7_dogj3")
+volume_db = -60.0
+bus = &"Music"
+
+[node name="secretRoomTrack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_oms5w")

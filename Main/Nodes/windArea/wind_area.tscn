@@ -1,0 +1,92 @@
+[gd_scene load_steps=12 format=3 uid="uid://bnsj38eoujuou"]
+
+[ext_resource type="Script" uid="uid://86wv12bw56ya" path="res://Main/Player/windArea/wind_area.gd" id="1_dle8u"]
+[ext_resource type="Texture2D" uid="uid://11bed0fpi47j" path="res://Assets/VFX/wind01_sheet.png" id="2_7o1md"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2cg6"]
+size = Vector2(636, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d66sc"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 0, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pq6b"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 48, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ylfy"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 96, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2l6k"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 144, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd56d"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 192, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dlm3"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 240, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6dfc"]
+atlas = ExtResource("2_7o1md")
+region = Rect2(0, 288, 128, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dle8u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d66sc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pq6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ylfy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2l6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd56d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dlm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6dfc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="windArea" type="Area2D"]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_dle8u")
+
+[node name="windCollisionShape" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(318.725, 0)
+shape = SubResource("RectangleShape2D_y2cg6")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="VFXNode" type="Node2D" parent="."]
+
+[node name="windGust01" type="AnimatedSprite2D" parent="VFXNode"]
+sprite_frames = SubResource("SpriteFrames_dle8u")
+frame_progress = 0.349275
+
+[node name="windGust02" type="AnimatedSprite2D" parent="VFXNode"]
+sprite_frames = SubResource("SpriteFrames_dle8u")
+frame_progress = 0.980116
+
+[node name="windGust03" type="AnimatedSprite2D" parent="VFXNode"]
+sprite_frames = SubResource("SpriteFrames_dle8u")
+frame_progress = 0.980116
+
+[node name="VFXTimer" type="Timer" parent="."]

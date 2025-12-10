@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://2s0ro8cxo7e3"]
+
+[ext_resource type="Script" uid="uid://dluiwekov7jfb" path="res://Main/Nodes/deathArea/death_area.gd" id="1_gtkdl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbjw7"]
+size = Vector2(110, 20)
+
+[node name="deathArea" type="Area2D"]
+rotation = 0.340339
+script = ExtResource("1_gtkdl")
+
+[node name="deathCollisionShape" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_wbjw7")

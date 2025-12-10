@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://bncssuxfx5pom"]
+
+[ext_resource type="Script" uid="uid://d1d1t3y72mwrf" path="res://Main/WorldElements/musicDoor/music_door.gd" id="1_c1dt5"]
+[ext_resource type="Texture2D" uid="uid://cvot1j3lw64q3" path="res://Assets/worldElements/Doors/door_sheet.png" id="2_omk16"]
+[ext_resource type="Texture2D" uid="uid://3xceff7dm44i" path="res://Assets/worldElements/Doors/music_door_sheet.png" id="3_c1dt5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i14v3"]
+size = Vector2(102, 366)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c1dt5"]
+radius = 550.0
+
+[node name="WindDoor" type="Node2D"]
+script = ExtResource("1_c1dt5")
+
+[node name="frameBack" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-34, -41)
+texture = ExtResource("2_omk16")
+hframes = 3
+
+[node name="doorMask" type="Polygon2D" parent="."]
+clip_children = 1
+position = Vector2(9, -1)
+antialiased = true
+polygon = PackedVector2Array(-60, 158, -62, 8, -59, -56, -50, -117, -36, -169, -20, -188, -11, -189, 7, -187, 24, -163, 35, -115, 39, -59, 42, 10, 38, 176, 17, 186)
+
+[node name="frameDoor" type="Sprite2D" parent="doorMask"]
+unique_name_in_owner = true
+position = Vector2(-10, 0)
+texture = ExtResource("3_c1dt5")
+hframes = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="doorMask/frameDoor"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="doorMask/frameDoor/StaticBody2D"]
+shape = SubResource("RectangleShape2D_i14v3")
+
+[node name="frameFront" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(50, -26)
+texture = ExtResource("2_omk16")
+hframes = 3
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_c1dt5")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

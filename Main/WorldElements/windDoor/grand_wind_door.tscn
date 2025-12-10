@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnahecpr11fbb"]
+
+[ext_resource type="PackedScene" uid="uid://ca40d5xyyvrxx" path="res://Main/WorldElements/windDoor/windDoor.tscn" id="1_yywxf"]
+[ext_resource type="Texture2D" uid="uid://egye6ok8xr55" path="res://Main/WorldElements/cityDoor/door.png" id="2_kat2o"]
+
+[node name="GrandWindDoor" instance=ExtResource("1_yywxf")]
+
+[node name="frameBack" parent="." index="1"]
+visible = false
+
+[node name="doorMask" parent="." index="2"]
+polygon = PackedVector2Array(-197, 307, -209, 10, -202, -345, -186, -421, -157, -475, -102, -519, -13, -531, 95, -534, 129, -484, 155, -421, 164, -306, 170, -146, 171, 16, 171, 228, 137, 508, 40, 533, -190, 469)
+
+[node name="frameDoor" parent="doorMask" index="0"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_kat2o")
+hframes = 1
+frame = 0
+
+[node name="CollisionShape2D" parent="doorMask/frameDoor/StaticBody2D" index="0"]
+position = Vector2(23.5, -1.99999)
+
+[node name="deathCollisionShape" parent="doorMask/frameDoor/deathArea" index="0"]
+disabled = true
+
+[node name="frameFront" parent="." index="3"]
+visible = false
+
+[editable path="doorMask/frameDoor/deathArea"]
